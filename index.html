@@ -914,8 +914,9 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
           for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
           if (rblob) URL.revokeObjectURL(rblob);
           rblob = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
-          var fname = ((res.name || '') + '').trim() || ('تقرير-' + code);
-          fname = fname.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').slice(0, 60) + '.pdf';
+          var fname = ((res.patient || '') + '').trim() || ((res.name || '') + '').trim() || ('تقرير-' + code);
+          fname = fname.replace(/\.pdf$/i, '');
+          fname = ('تقرير ' + fname).replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').slice(0, 60) + '.pdf';
           rlink.href = rblob;
           if (rdl) { rdl.href = rblob; rdl.setAttribute('download', fname); }
           rrep.style.display = 'block';
