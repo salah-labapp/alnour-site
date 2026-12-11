@@ -173,7 +173,7 @@ p{font-size:.94rem}
 .vid-play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(110,27,60,.14)}
 .vid-play svg{width:40px;height:40px;fill:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .vid-title{display:block;padding:9px 11px 11px;font-size:.78rem;font-weight:700;line-height:1.45;color:var(--brand-d)}
-.vid-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:var(--sh)}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:var(--sh);margin:0 0 14px}
 .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .vid-row .vid{flex:0 0 70%;scroll-snap-align:start}
@@ -883,7 +883,10 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     box.appendChild(f);
-    b.replaceWith(box);
+    var oldFrame = document.querySelector('.vid-frame');
+    if (oldFrame) oldFrame.parentNode.removeChild(oldFrame);
+    var grid = b.closest('.vids') || b.parentNode;
+    grid.parentNode.insertBefore(box, grid);
     if (box.scrollIntoView) box.scrollIntoView({block: 'center'});
   });
 
