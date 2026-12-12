@@ -894,6 +894,19 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       rrep = document.getElementById('rrep'), rfiles = document.getElementById('rfiles');
   var rstate = { phone: '', code: '', patient: '', items: [], blobs: {} };
   function rset(txt, bad){ rmsg.textContent = txt || ''; rmsg.className = 'msg' + (bad ? ' err' : ''); }
+  function rpost(body, ms){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, ms || 20000) : null;
+    var opt = {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body), cache:'no-store'};
+    if (ctrl) opt.signal = ctrl.signal;
+    return fetch(RESULTS_API, opt).then(function(r){
+      if (timer) clearTimeout(timer);
+      return r.json();
+    }, function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
   function rsize(b){
     b = Number(b || 0);
     if (!b) return '';
@@ -908,9 +921,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   }
   function rfetch(it, cb){
     if (rstate.blobs[it.n]) { cb(rstate.blobs[it.n]); return; }
-    fetch(RESULTS_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({action:'file', phone: rstate.phone, code: rstate.code, n: it.n})})
-      .then(function(r){ return r.json(); })
+    rpost({action:'file', phone: rstate.phone, code: rstate.code, n: it.n}, 45000)
       .then(function(res){
         if (!res || !res.ok) { cb(null); return; }
         var bin = atob(res.b64), len = bin.length, arr = new Uint8Array(len);
@@ -964,9 +975,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
     if (!RESULTS_API) { rset('خدمة عرض النتائج لسه بتتجهز. كلم المعمل وهنبعتلك تقريرك.', true); return; }
     rgo.disabled = true; var old = rgo.textContent; rgo.textContent = 'بندوّر…';
     rstate.phone = phone; rstate.code = code; rstate.items = []; rstate.blobs = {};
-    fetch(RESULTS_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({phone: phone, code: code})})
-      .then(function(r){ return r.json(); })
+    rpost({phone: phone, code: code}, 25000)
       .then(function(res){
         rgo.disabled = false; rgo.textContent = old;
         if (res && res.ok && res.files && res.files.length){
@@ -983,7 +992,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
           rset('الرقم أو الكود مش مطابقين لتقرير. اتأكد إن الرقم بتاع صاحب العينة.', true);
         }
       })
-      .catch(function(){ rgo.disabled = false; rgo.textContent = old; rset('مش قادر أوصل للخدمة. جرّب تاني.', true); });
+      .catch(function(){ rgo.disabled = false; rgo.textContent = old; rset('النت قطع أو الخدمة اتأخرت. اضغط «اعرض التقرير» تاني، ولو فضلت المشكلة كلم المعمل.', true); });
   });
 
   route();
