@@ -199,6 +199,12 @@ p{font-size:.94rem}
 .report .rbtn-2{background:#fff;color:var(--brand);border-color:var(--brand)}
 .report .rbtn-2:hover{background:var(--brand-l);color:var(--brand-d)}
 .report .rnote{margin:10px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.report .rfiles{display:grid;gap:10px}
+.report .rfile{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:right}
+.report .rfile b{display:block;font-size:.95rem;color:var(--brand-d)}
+.report .rfile span{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
+.report .rfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.report .rfacts .rbtn{width:100%;padding:10px 8px;font-size:.85rem}
 
 /* ---------- جهات الاتصال ---------- */
 .contact-list{display:grid;gap:10px}
@@ -682,17 +688,8 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       <p class="hint">الكود بيوصلك مع العينة وقت السحب، والرقم لازم يكون رقم صاحب العينة نفسه.</p>
       <p class="msg" id="rmsg" role="status"></p>
       <div class="report" id="rrep">
-        <div class="rbtns">
-          <a class="rbtn" id="rdl" href="#" download="report.pdf">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
-            نزّل التقرير
-          </a>
-          <a class="rbtn rbtn-2" id="rlink" href="#" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
-            افتح التقرير في تاب جديد
-          </a>
-        </div>
-        <p class="rnote">على الآيفون: لو النزول المباشر مش بيشتغل، اضغط «افتح التقرير» وبعدين زرار المشاركة ← «حفظ في الملفات». على الأندرويد زرار «نزّل التقرير» بينزّل الـPDF على التليفون على طول.</p>
+        <div class="rfiles" id="rfiles"></div>
+        <p class="rnote">اضغط «نزّل» على التقرير اللي عايزه. على الآيفون: لو النزول المباشر مش بيشتغل، اضغط «افتح» وبعدين زرار المشاركة ← «حفظ في الملفات». على الأندرويد «نزّل» بينزّل الـPDF على التليفون على طول.</p>
       </div>
     </div>
   </div>
@@ -894,34 +891,90 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   var RESULTS_API = 'https://script.google.com/macros/s/AKfycbxvdBcFiimtuwAD72u8CIrIRms3tLQb4BK2-fDZ4_9dcqK4CGl6ggxaHGiSyRGXC8CzGg/exec';
   var rphone = document.getElementById('rphone'), rcode = document.getElementById('rcode'),
       rgo = document.getElementById('rgo'), rmsg = document.getElementById('rmsg'),
-      rrep = document.getElementById('rrep'), rlink = document.getElementById('rlink'),
-      rdl = document.getElementById('rdl');
-  var rblob = null;
+      rrep = document.getElementById('rrep'), rfiles = document.getElementById('rfiles');
+  var rstate = { phone: '', code: '', patient: '', items: [], blobs: {} };
   function rset(txt, bad){ rmsg.textContent = txt || ''; rmsg.className = 'msg' + (bad ? ' err' : ''); }
+  function rsize(b){
+    b = Number(b || 0);
+    if (!b) return '';
+    if (b < 1024) return b + ' بايت';
+    if (b < 1048576) return Math.round(b / 1024) + ' ك.ب';
+    return (b / 1048576).toFixed(1) + ' م.ب';
+  }
+  function rname(it){
+    var nm = String(rstate.patient || '').trim() || ('تقرير-' + rstate.code);
+    var lab = String(it.label || '').trim();
+    return ('تقرير ' + nm + (lab ? ' - ' + lab : '')).replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').slice(0, 70) + '.pdf';
+  }
+  function rfetch(it, cb){
+    if (rstate.blobs[it.n]) { cb(rstate.blobs[it.n]); return; }
+    fetch(RESULTS_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'file', phone: rstate.phone, code: rstate.code, n: it.n})})
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (!res || !res.ok) { cb(null); return; }
+        var bin = atob(res.b64), len = bin.length, arr = new Uint8Array(len);
+        for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
+        rstate.blobs[it.n] = url;
+        cb(url);
+      })
+      .catch(function(){ cb(null); });
+  }
+  function rdownload(it, btn){
+    var old = btn.textContent; btn.disabled = true; btn.textContent = 'بنجهّز…';
+    rfetch(it, function(url){
+      btn.disabled = false; btn.textContent = old;
+      if (!url) { rset('مش قادر أفتح الملف ده دلوقتي. جرّب تاني.', true); return; }
+      var a = document.createElement('a'); a.href = url; a.download = rname(it);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  }
+  function ropen(it, btn){
+    var old = btn.textContent; btn.disabled = true; btn.textContent = 'بنجهّز…';
+    var win = window.open('', '_blank');
+    rfetch(it, function(url){
+      btn.disabled = false; btn.textContent = old;
+      if (!url) { if (win) { try { win.close(); } catch (e) {} } rset('مش قادر أفتح الملف ده دلوقتي. جرّب تاني.', true); return; }
+      if (win) win.location.href = url; else window.open(url, '_blank');
+    });
+  }
+  function rrender(){
+    rfiles.innerHTML = '';
+    rstate.items.forEach(function(it){
+      var row = document.createElement('div'); row.className = 'rfile';
+      var b = document.createElement('b'); b.textContent = it.label || 'تقرير';
+      var sp = document.createElement('span');
+      sp.textContent = [it.date, rsize(it.size)].filter(Boolean).join(' · ') || 'ملف PDF';
+      var acts = document.createElement('div'); acts.className = 'rfacts';
+      var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'rbtn'; dl.textContent = 'نزّل';
+      var op = document.createElement('button'); op.type = 'button'; op.className = 'rbtn rbtn-2'; op.textContent = 'افتح';
+      dl.addEventListener('click', function(){ rdownload(it, dl); });
+      op.addEventListener('click', function(){ ropen(it, op); });
+      acts.appendChild(dl); acts.appendChild(op);
+      row.appendChild(b); row.appendChild(sp); row.appendChild(acts);
+      rfiles.appendChild(row);
+    });
+  }
   if (rgo) rgo.addEventListener('click', function(){
     var phone = rphone.value.replace(/[^0-9]/g, ''), code = rcode.value.replace(/[^0-9]/g, '');
-    rrep.style.display = 'none'; rset('');
+    rrep.style.display = 'none'; rfiles.innerHTML = ''; rset('');
     if (phone.length < 10) { rset('اكتب رقم الموبايل كامل.', true); return; }
     if (code.length < 8) { rset('الكود ٨ أرقام على الأقل.', true); return; }
     if (!RESULTS_API) { rset('خدمة عرض النتائج لسه بتتجهز. كلم المعمل وهنبعتلك تقريرك.', true); return; }
     rgo.disabled = true; var old = rgo.textContent; rgo.textContent = 'بندوّر…';
+    rstate.phone = phone; rstate.code = code; rstate.items = []; rstate.blobs = {};
     fetch(RESULTS_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
       body: JSON.stringify({phone: phone, code: code})})
       .then(function(r){ return r.json(); })
       .then(function(res){
         rgo.disabled = false; rgo.textContent = old;
-        if (res && res.ok){
-          var bin = atob(res.b64), len = bin.length, arr = new Uint8Array(len);
-          for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
-          if (rblob) URL.revokeObjectURL(rblob);
-          rblob = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
-          var fname = ((res.patient || '') + '').trim() || ((res.name || '') + '').trim() || ('تقرير-' + code);
-          fname = fname.replace(/\.pdf$/i, '');
-          fname = ('تقرير ' + fname).replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').slice(0, 60) + '.pdf';
-          rlink.href = rblob;
-          if (rdl) { rdl.href = rblob; rdl.setAttribute('download', fname); }
+        if (res && res.ok && res.files && res.files.length){
+          rstate.patient = res.patient || '';
+          rstate.items = res.files;
+          rrender();
           rrep.style.display = 'block';
-          rset('التقرير جاهز.');
+          rset(res.files.length > 1 ? ('عندك ' + res.files.length + ' تقارير بالكود ده.') : 'التقرير جاهز.');
         } else if (res && res.error === 'too_many'){
           rset('محاولات كتير. جرّب بعد شوية أو كلم المعمل.', true);
         } else if (res && res.error === 'pending'){
