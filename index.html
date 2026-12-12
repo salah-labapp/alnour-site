@@ -106,6 +106,8 @@ p{font-size:.94rem}
 .hero-badge img{width:54px;height:54px;border-radius:50%}
 .hero-sub{color:var(--muted);margin:0 0 10px;font-size:.94rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.visitors{margin:0 0 14px;text-align:center;font-size:.85rem;color:var(--muted);letter-spacing:.1px}
+.visitors b{color:var(--brand-d);font-weight:700;font-variant-numeric:tabular-nums}
 .brand-name{color:var(--brand);font-weight:800}
 .rotator{display:inline-grid;perspective:700px;margin:0 0 8px;min-height:1.6em;
   font-weight:700;font-size:.9rem;color:var(--brand)}
@@ -335,6 +337,8 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       <a class="btn btn-ghost" href="#/prices">أسعار التحاليل</a>
     </div>
   </div>
+
+  <p class="visitors" id="visitLine" hidden dir="rtl">مرحباً، أنت الزائر رقم <b id="visitNum">—</b> لموقع معامل النور للتحاليل الطبية</p>
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
@@ -807,6 +811,31 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange', route);
+
+  /* ---------- عداد الزوار (رقم مجهول، مرة واحدة في اليوم لكل زائر) ---------- */
+  (function(){
+    var line = document.getElementById('visitLine'), num = document.getElementById('visitNum');
+    if (!line || !num) return;
+    var KEY = 'alnour_site_visit_day';
+    var d = new Date();
+    var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    var seen = '';
+    try { seen = localStorage.getItem(KEY) || ''; } catch (e) {}
+    var doCount = (seen !== day);
+    var api = 'https://script.google.com/macros/s/AKfycbxvdBcFiimtuwAD72u8CIrIRms3tLQb4BK2-fDZ4_9dcqK4CGl6ggxaHGiSyRGXC8CzGg/exec';
+    try {
+      fetch(api, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+                  body: JSON.stringify({action: 'counter', count: doCount}), cache: 'no-store'})
+        .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function(res){
+          if (!res || res.ok !== true || typeof res.n !== 'number' || res.n < 0) return;
+          num.textContent = res.n.toLocaleString('en-US');
+          line.hidden = false;
+          try { localStorage.setItem(KEY, day); } catch (e) {}
+        })
+        .catch(function(){});
+    } catch (e) {}
+  })();
 
 
 
