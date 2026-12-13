@@ -182,6 +182,16 @@ p{font-size:.94rem}
 .vid-soon{display:grid;place-items:center;min-height:120px;border:1px dashed #dcc2cc;border-radius:var(--r);
   background:rgba(255,255,255,.6);color:var(--muted);font-size:.82rem;font-weight:700;text-align:center;padding:14px}
 
+/* ---------- فيديو من الموقع نفسه (بورتريه) ---------- */
+.vids-1{grid-template-columns:1fr}
+.vid-p{max-width:300px;margin:0 auto}
+.vid-thumb-p{position:relative;display:block;background:var(--brand-l)}
+.vid-thumb-p img{width:100%;height:auto;display:block}
+.vid-p .vid-title{padding-bottom:5px}
+.vid-note{display:block;padding:0 11px 12px;font-size:.74rem;font-weight:400;line-height:1.6;color:var(--muted)}
+.vid-player{max-width:320px;margin:0 auto 14px;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:var(--sh)}
+.vid-player video{display:block;width:100%;height:auto;background:#000}
+
 /* ---------- نموذج النتائج ---------- */
 .field{margin:0 0 12px}
 .field label{display:block;font-size:.85rem;font-weight:700;margin:0 0 6px;color:var(--brand-d)}
@@ -643,6 +653,21 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   </div>
 
   <div class="section">
+    <h2>يوميات داخل المعمل</h2>
+    <p class="sub">حلقات قصيرة من جوه المعمل.</p>
+    <div class="vids vids-1">
+      <button class="vid vid-p" type="button" data-src="diary-1-fasting.mp4" data-poster="diary-1-fasting.jpg" aria-label="يوميات داخل المعمل | الحلقة 1: الصيام قبل التحليل">
+        <span class="vid-thumb vid-thumb-p">
+          <img src="diary-1-fasting.jpg" alt="غلاف الحلقة الأولى من يوميات داخل المعمل" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </span>
+        <span class="vid-title">يوميات داخل المعمل | الحلقة 1: الصيام قبل التحليل</span>
+        <span class="vid-note">أول حلقة: إمتى تصوم وإمتى تفطر قبل ما تيجي المعمل.</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
     <h2>حكايات من المعمل</h2>
     <p class="sub">مواقف بتحصل كل يوم في المعمل، والدرس اللي فيها.</p>
     <div class="vids" id="v-series"></div>
@@ -913,6 +938,34 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
     if (oldFrame) oldFrame.parentNode.removeChild(oldFrame);
     var grid = b.closest('.vids') || b.parentNode;
     grid.parentNode.insertBefore(box, grid);
+    if (box.scrollIntoView) box.scrollIntoView({block: 'center'});
+  });
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.vid[data-src]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var src = b.getAttribute('data-src');
+    if (!src) return;
+    var box = document.createElement('div');
+    box.className = 'vid-player';
+    var v = document.createElement('video');
+    v.controls = true;
+    v.preload = 'metadata';
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('x5-playsinline', '');
+    v.poster = b.getAttribute('data-poster') || '';
+    v.src = src;
+    v.setAttribute('aria-label', b.getAttribute('aria-label') || 'فيديو');
+    box.appendChild(v);
+    var oldPlayer = document.querySelector('.vid-player');
+    if (oldPlayer) oldPlayer.parentNode.removeChild(oldPlayer);
+    var oldFrame = document.querySelector('.vid-frame');
+    if (oldFrame) oldFrame.parentNode.removeChild(oldFrame);
+    var grid = b.closest ? b.closest('.vids') : b.parentNode;
+    grid.parentNode.insertBefore(box, grid);
+    try { var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); } catch (err) {}
     if (box.scrollIntoView) box.scrollIntoView({block: 'center'});
   });
 
