@@ -302,6 +302,9 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
 /* زر الهيدر يفضل سطر واحد بعد تكبير الخط */
 .header-cta{white-space:nowrap}
 @media(max-width:859.98px){.header-cta{padding:9px 13px;font-size:.8rem}}
+.offer-bar{background:linear-gradient(90deg,#9d2b57,#b93a6f);color:#fff;text-align:center;font-weight:700;padding:9px 14px;font-size:.95rem;line-height:1.7}
+.offer-bar .offer-sub{display:block;font-weight:400;font-size:.78rem;opacity:.92}
+.offer-bar a{color:#fff;text-decoration:underline;margin-inline-start:6px}
 </style>
 </head>
 <body>
@@ -318,11 +321,44 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       <a href="#/branches" data-r="/branches">الفروع</a>
       <a href="#/prices" data-r="/prices">الأسعار</a>
       <a href="#/videos" data-r="/videos">فيديوهات</a>
+      <a href="articles/">مقالات</a>
       <a href="#/contact" data-r="/contact">احجز / تواصل</a>
     </nav>
     <a class="btn btn-primary header-cta" href="https://wa.me/201559044096?text=السلام%20عليكم،%20عايز%20أحجز%20موعد%20في%20معامل%20النور">احجز على واتساب</a>
   </div>
 </header>
+
+<div id="offer-bar" class="offer-bar" hidden></div>
+<script src="assets/offer.js"></script>
+<script>
+(function(){
+  var bar = document.getElementById('offer-bar');
+  if(!bar) return;
+  function monthAr(m){return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m-1];}
+  function draw(){
+    var o = window.ALNOUR_OFFER;
+    if(!o || !o.percent){ bar.hidden = true; return; }
+    if(o.until){
+      var parts = String(o.until).split('-');
+      var end = new Date(+parts[0], +parts[1]-1, +parts[2], 23, 59, 59);
+      if(!isNaN(end.getTime()) && new Date() > end){ bar.hidden = true; return; }
+    }
+    if(location.hash === '#/results'){ bar.hidden = true; return; }
+    var txt = 'خصم ' + o.percent + '% ' + (o.note || '');
+    var sub = '';
+    if(o.until){
+      var p = String(o.until).split('-');
+      sub = 'العرض ساري حتى ' + (+p[2]) + ' ' + monthAr(+p[1]) + ' — اسأل في أي فرع أو على واتساب';
+    }
+    bar.innerHTML = '';
+    bar.appendChild(document.createTextNode(txt));
+    if(sub){ var sp = document.createElement('span'); sp.className='offer-sub'; sp.textContent = sub; bar.appendChild(sp); }
+    bar.hidden = false;
+  }
+  draw();
+  window.addEventListener('hashchange', draw);
+})();
+</script>
 
 <main class="wrap">
 
@@ -406,6 +442,22 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
     <p class="sub">حلقات قصيرة عن التحاليل، تتفرج عليها من هنا.</p>
     <div class="vid-row" id="v-home"></div>
     <p style="text-align:center;margin:14px 0 0"><a class="btn btn-ghost btn-sm" href="#/videos">كل الفيديوهات</a></p>
+  </div>
+
+  <div class="section">
+    <h2>مقالات المعمل</h2>
+    <p class="sub">إجابات قصيرة عن أسئلة التحاليل اللي بتتكرر علينا، وكل رقم بمصدره.</p>
+    <div class="grid">
+      <a class="card" href="articles/sugar-normal-range.html" style="display:block;color:inherit">
+        <strong>نسبة السكر الطبيعية: الصايم والفاطر والتراكمي</strong>
+        <p style="margin:6px 0 0">الأرقام اللي بيتحدد بيها سكرك، وكام ساعة صيام، وإمتى النتيجة محتاجة تأكيد.</p>
+      </a>
+      <a class="card" href="articles/vitamin-d-normal-range.html" style="display:block;color:inherit">
+        <strong>تحليل فيتامين د: النسبة الطبيعية وهل يحتاج صيام</strong>
+        <p style="margin:6px 0 0">النسب من NIH، وفرق الوحدتين، وهل التحليل محتاج صيام.</p>
+      </a>
+    </div>
+    <p style="text-align:center;margin:14px 0 0"><a class="btn btn-ghost btn-sm" href="articles/">كل المقالات</a></p>
   </div>
 
   <div class="section">
@@ -803,7 +855,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">معامل النور للتحاليل الطبية وأمراض الدم — <a href="#/contact">تواصل معانا</a></div>
+  <div class="wrap">معامل النور للتحاليل الطبية وأمراض الدم — <a href="articles/">المقالات</a> · <a href="#/contact">تواصل معانا</a></div>
 </footer>
 
 <nav class="bottom-nav">
