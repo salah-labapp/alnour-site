@@ -335,20 +335,28 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   var bar = document.getElementById('offer-bar');
   if(!bar) return;
   function monthAr(m){return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m-1];}
+  /* تاريخ اليوم بتوقيت القاهرة (YYYY-MM-DD) — مرجع واحد مهما كان توقيت الزائر */
+  function cairoToday(){
+    try{
+      return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    }catch(e){
+      var t = new Date(Date.now() + 2*3600*1000);
+      return t.toISOString().slice(0,10);
+    }
+  }
   function draw(){
     var o = window.ALNOUR_OFFER;
     if(!o || !o.percent){ bar.hidden = true; return; }
     if(o.until){
-      var parts = String(o.until).split('-');
-      var end = new Date(+parts[0], +parts[1]-1, +parts[2], 23, 59, 59);
-      if(!isNaN(end.getTime()) && new Date() > end){ bar.hidden = true; return; }
+      var end = String(o.until).trim().slice(0,10);
+      if(cairoToday() > end){ bar.hidden = true; return; }
     }
     if(location.hash === '#/results'){ bar.hidden = true; return; }
     var txt = 'خصم ' + o.percent + '% ' + (o.note || '');
     var sub = '';
     if(o.until){
-      var p = String(o.until).split('-');
-      sub = 'العرض ساري حتى ' + (+p[2]) + ' ' + monthAr(+p[1]) + ' — اسأل في أي فرع أو على واتساب';
+      var p = String(o.until).trim().slice(0,10).split('-');
+      sub = 'العرض ساري حتى ' + (+p[2]) + ' ' + monthAr(+p[1]) + ' بتوقيت القاهرة — اسأل في أي فرع أو على واتساب';
     }
     bar.innerHTML = '';
     bar.appendChild(document.createTextNode(txt));
