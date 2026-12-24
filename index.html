@@ -336,6 +336,21 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
 .offer-bar{background:linear-gradient(90deg,#9d2b57,#b93a6f);color:#fff;text-align:center;font-weight:700;padding:9px 14px;font-size:.95rem;line-height:1.7}
 .offer-bar .offer-sub{display:block;font-weight:400;font-size:.78rem;opacity:.92}
 .offer-bar a{color:#fff;text-decoration:underline;margin-inline-start:6px}
+
+@media(min-width:860px){.top-nav{gap:14px;font-size:.86rem}}
+.pkg-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.pkg-grid{grid-template-columns:1fr 1fr}}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:9px}
+.pkg h3{margin:0;font-size:1.02rem;color:var(--brand-d)}
+.pkg-kind{display:inline-block;font-size:.71rem;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:3px 10px}
+.pkg-sub{color:var(--muted);font-size:.84rem;margin:0}
+.pkg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pkg li{background:var(--brand-l);color:var(--brand-d);border-radius:8px;padding:4px 9px;font-size:.77rem;line-height:1.5}
+.pkg-price{margin-top:auto;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.pkg .now{font-size:1.4rem;font-weight:800;color:var(--brand-d)}
+.pkg .was{color:var(--muted);text-decoration:line-through;font-size:.88rem}
+.pkg .save{font-size:.76rem;font-weight:700;color:#1f6f4a;background:#e8f5ee;border-radius:999px;padding:3px 9px}
+.pkg-btn{margin-top:6px}
 </style>
 </head>
 <body>
@@ -351,6 +366,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       <a href="#/about" data-r="/about">عن المعمل</a>
       <a href="#/branches" data-r="/branches">الفروع</a>
       <a href="#/prices" data-r="/prices">الأسعار</a>
+      <a href="#/offers" data-r="/offers">الباقات</a>
       <a href="#/videos" data-r="/videos">فيديوهات</a>
       <a href="articles/">مقالات</a>
       <a href="#/contact" data-r="/contact">احجز / تواصل</a>
@@ -493,6 +509,15 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       <li><a href="#/branches">بني عبيد</a></li>
       <li><a href="#/branches">أويش الحجر</a></li>
     </ul>
+  </div>
+
+  <div class="section">
+    <h2>الباقات والعروض</h2>
+    <p class="sub">٦ باقات تحاليل بسعر واحد، أوفر من سعر التحاليل لوحدها.</p>
+    <div class="card">
+      <p style="margin:0 0 12px">باقة «اطمّن على نفسك» ٩ تحاليل بـ٣٠٠ جنيه، وباقة «صحتك في أمان» ١١ تحليل بـ٧٥٠ جنيه، وباقي الباقات بخصم ٤٠٪.</p>
+      <a class="btn btn-primary" href="#/offers">شوف الباقات كلها وأسعارها</a>
+    </div>
   </div>
 
   <div class="section">
@@ -755,6 +780,80 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   </div>
 </section>
 
+<!-- ============ الباقات والعروض ============ -->
+<section class="page" id="p-offers">
+  <div class="hero">
+    <h1>الباقات والعروض</h1>
+    <p>٦ باقات تحاليل بسعر واحد، أوفر من سعر التحاليل لوحدها. الأسعار كلها من ليستة المعمل.</p>
+  </div>
+
+  <div class="section">
+    <div class="pkg-grid">
+<article class="pkg">
+  <div><span class="pkg-kind">فحص دوري سنوي</span></div>
+  <h3>1. باقة «اطمّن على نفسك»</h3>
+  <p class="pkg-sub">الاطمئنان السنوي الاقتصادي — 9 تحليل</p>
+  <ul><li>صورة دم كاملة (CBC)</li><li>سكر الدم (جلوكوز)</li><li>كرياتينين</li><li>يوريا الدم</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>كوليسترول كلي</li><li>تحليل بول</li><li>تحليل براز</li></ul>
+  <div class="pkg-price"><span class="now">300 جنيه</span><span class="was">500 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn btn-primary btn-sm pkg-btn" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D8%B7%D9%85%D9%91%D9%86%20%D8%B9%D9%84%D9%89%20%D9%86%D9%81%D8%B3%D9%83%C2%BB%20%D8%A8%D9%80300%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</article>
+<article class="pkg">
+  <div><span class="pkg-kind">متابعة مزمنة</span></div>
+  <h3>2. باقة «صحتك في أمان»</h3>
+  <p class="pkg-sub">الأمراض المزمنة (سكر وضغط وكلى) — 11 تحليل</p>
+  <ul><li>السكر التراكمي HbA1c</li><li>سكر الدم (جلوكوز)</li><li>كرياتينين</li><li>معدل ترشيح الكلى eGFR</li><li>يوريا الدم</li><li>زلال دقيق في البول (ميكروألبيومين)</li><li>صورة الدهون الكاملة</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>حمض اليوريك في الدم</li><li>تحليل بول</li></ul>
+  <div class="pkg-price"><span class="now">750 جنيه</span><span class="was">1130 جنيه</span><span class="save">وفّر 34٪</span></div>
+  <a class="btn btn-primary btn-sm pkg-btn" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%B5%D8%AD%D8%AA%D9%83%20%D9%81%D9%8A%20%D8%A3%D9%85%D8%A7%D9%86%C2%BB%20%D8%A8%D9%80750%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</article>
+<article class="pkg">
+  <div><span class="pkg-kind">هرمونات وفيتامينات</span></div>
+  <h3>3. باقة «صحة حواء»</h3>
+  <p class="pkg-sub">صحة السيدات — 9 تحليل</p>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فيريتين (مخزون الحديد)</li><li>فيتامين د</li><li>هرمونات الغدة (T3 - T4 - TSH)</li><li>برولاكتين</li><li>هرمون FSH</li><li>هرمون LH</li><li>هرمون استراديول (E2)</li><li>كالسيوم كلي</li></ul>
+  <div class="pkg-price"><span class="now">1098 جنيه</span><span class="was">1830 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn btn-primary btn-sm pkg-btn" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%B5%D8%AD%D8%A9%20%D8%AD%D9%88%D8%A7%D8%A1%C2%BB%20%D8%A8%D9%801098%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</article>
+<article class="pkg">
+  <div><span class="pkg-kind">فحص ما قبل الزواج</span></div>
+  <h3>4. باقة «بداية جديدة»</h3>
+  <p class="pkg-sub">تحاليل قبل الجواز — 12 تحليل</p>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فصيلة الدم + Rh</li><li>سكر الدم (جلوكوز)</li><li>هيموجلوبين الدم (Hb)</li><li>كرياتينين</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>هرمونات الغدة (T3 - T4 - TSH)</li><li>هرمون تستوستيرون</li><li>برولاكتين</li><li>هرمون FSH</li><li>هرمون LH</li></ul>
+  <div class="pkg-price"><span class="now">846 جنيه</span><span class="was">1410 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn btn-primary btn-sm pkg-btn" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%C2%BB%20%D8%A8%D9%80846%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</article>
+<article class="pkg">
+  <div><span class="pkg-kind">ما قبل الجراحة</span></div>
+  <h3>5. باقة «جاهز للعملية»</h3>
+  <p class="pkg-sub">تحاليل ما قبل العمليات — 12 تحليل</p>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فصيلة الدم + Rh</li><li>سكر الدم (جلوكوز)</li><li>كرياتينين</li><li>يوريا الدم</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>بيليروبين كلي (صفراء كلية)</li><li>صوديوم الدم</li><li>بوتاسيوم الدم</li><li>تحليل بول</li><li>زمن البروثرومبين (PT / INR)</li></ul>
+  <div class="pkg-price"><span class="now">642 جنيه</span><span class="was">1070 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn btn-primary btn-sm pkg-btn" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A9%C2%BB%20%D8%A8%D9%80642%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</article>
+<article class="pkg">
+  <div><span class="pkg-kind">تعب وإجهاد مزمن</span></div>
+  <h3>6. باقة «طاقتك فين؟»</h3>
+  <p class="pkg-sub">التعب المزمن والفيتامينات والغدة — 10 تحليل</p>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فيريتين (مخزون الحديد)</li><li>حديد الدم</li><li>فيتامين د</li><li>فيتامين ب12</li><li>هرمونات الغدة (T3 - T4 - TSH)</li><li>مغنيسيوم الدم</li><li>كالسيوم كلي</li><li>بروتين سي التفاعلي (CRP)</li><li>سرعة ترسيب الدم (ESR)</li></ul>
+  <div class="pkg-price"><span class="now">1250 جنيه</span><span class="was">2000 جنيه</span><span class="save">وفّر 38٪</span></div>
+  <a class="btn btn-primary btn-sm pkg-btn" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%B7%D8%A7%D9%82%D8%AA%D9%83%20%D9%81%D9%8A%D9%86%D8%9F%C2%BB%20%D8%A8%D9%801250%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</article>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <p style="margin:0 0 10px">الأسعار بالجنيه المصري، والعرض في كل فروع معامل النور. سعر الباقة للتحاليل المكتوبة فيها مرة واحدة، وأي تحليل برّا الباقة بيتحسب بسعره العادي.</p>
+      <p style="margin:0">العرض ساري لحد إشعار آخر. لو عندك روشتة أو حالة معينة، كلمنا على واتساب ونقولك أنسب باقة ليك.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>محتاج مساعدة تختار؟</h2>
+    <p class="sub">كلمنا على واتساب وقولنا سنّك وحالتك، ونقولك أنسب باقة.</p>
+    <a class="btn btn-wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%86%D8%B3%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%84%D9%8A%D8%A7%20%D9%85%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D8%B9%D8%A7%D9%85%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D8%B1">اسأل على واتساب</a>
+  </div>
+</section>
+
 <!-- ============ فيديوهات ============ -->
 <section class="page" id="p-videos">
   <div class="hero">
@@ -928,7 +1027,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
 <script>
 (function(){
   /* ---------- router ---------- */
-  var routes = {'/':'p-home','/about':'p-about','/branches':'p-branches','/prices':'p-prices','/contact':'p-contact','/results':'p-results','/videos':'p-videos'};
+  var routes = {'/':'p-home','/about':'p-about','/branches':'p-branches','/prices':'p-prices','/contact':'p-contact','/results':'p-results','/videos':'p-videos','/offers':'p-offers'};
   var titles = {'/':'معامل النور الطبية | تحاليل بدقة وراحة','/about':'عن المعمل | معامل النور الطبية',
     '/branches':'الفروع | معامل النور الطبية','/prices':'التحاليل والأسعار | معامل النور الطبية',
     '/contact':'احجز وتواصل | معامل النور الطبية','/results':'اعرف نتيجتك | معامل النور الطبية','/videos':'فيديوهات المعمل | معامل النور الطبية'};
