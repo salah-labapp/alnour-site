@@ -318,25 +318,16 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   }
 
 /* ---------- صورة د. صلاح في الهيرو ---------- */
-.hero-home{display:grid;grid-template-columns:minmax(0,1fr) 130px;column-gap:12px;align-items:start}
-.hero-home .hero-badge{grid-column:1;grid-row:1;justify-self:start}
-.hero-home .hero-copy{grid-column:1;grid-row:2;min-width:0}
-.hero-home .hero-photo{grid-column:2;grid-row:1 / span 2;margin:0;align-self:start}
-.hero-home .hero-photo img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
- background:var(--brand-l);box-shadow:0 8px 20px rgba(110,27,60,.10)}
-.hero-home .ecg,.hero-home .actions{grid-column:1 / -1}
-@media(min-width:520px){
- .hero-home{grid-template-columns:minmax(0,1fr) 156px;column-gap:18px}
-}
+.hero-home{display:block;padding:22px 18px 22px 160px}
+.hero-home .hero-photo{position:absolute;top:0;bottom:0;left:0;width:145px;margin:0;overflow:hidden}
+.hero-home .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%;
+ border:0;border-radius:0}
 @media(min-width:860px){
- .hero-home{grid-template-columns:1fr 200px 210px;column-gap:26px;align-items:center;padding:34px 30px}
- .hero-home .hero-badge{grid-column:3;grid-row:1 / span 3;width:170px;height:170px;justify-self:center;margin:0;
-  box-shadow:0 10px 30px rgba(110,27,60,.08)}
- .hero-home .hero-badge img{width:142px;height:142px}
- .hero-home .hero-copy{grid-column:1;grid-row:1}
- .hero-home .hero-photo{grid-column:2;grid-row:1 / span 3;justify-self:center;width:200px;margin:0}
- .hero-home .ecg{grid-column:1;grid-row:2}
- .hero-home .actions{grid-column:1;grid-row:3}
+ .hero-home{padding:34px 30px 34px 300px}
+ .hero-home .hero-photo{width:260px}
+ .hero-home .hero-photo img{object-position:50% 14%}
+ .hero-home .hero-badge{width:130px;height:130px;margin:0 0 16px}
+ .hero-home .hero-badge img{width:108px;height:108px}
 }
 </style>
 </head>
@@ -418,7 +409,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="img/dr-salah-excon.jpg" alt="د. صلاح عبد السلام — مؤسس معامل النور، في Africa Health ExCon" width="560" height="778" decoding="async">
+      <img src="img/dr-salah-hero-tall.jpg" alt="د. صلاح عبد السلام — مؤسس معامل النور، في Africa Health ExCon" width="600" height="1520" decoding="async">
     </figure>
     <svg class="ecg" viewBox="0 0 320 40" aria-hidden="true"><path pathLength="100" d="M2 22h58l7-13 8 26 8-13h44l6-9 6 18 6-9h62l7-13 8 26 8-13h56"/></svg>
     <div class="actions">
