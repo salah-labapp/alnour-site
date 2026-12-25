@@ -318,16 +318,23 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   }
 
 /* ---------- صورة د. صلاح في الهيرو ---------- */
-.hero-home{display:block;padding:22px 18px 22px 160px}
-.hero-home .hero-photo{position:absolute;top:0;bottom:0;left:0;width:145px;margin:0;overflow:hidden}
-.hero-home .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%;
- border:0;border-radius:0}
+.hero-home{display:grid;grid-template-columns:minmax(0,1fr) 173px;column-gap:16px;align-items:start;padding:20px 16px}
+.hero-home .hero-badge{grid-column:1;grid-row:1;justify-self:start}
+.hero-home .hero-copy{grid-column:1;grid-row:2;min-width:0}
+.hero-home .hero-photo{grid-column:2;grid-row:1 / span 2;margin:0;align-self:stretch;position:relative;
+ overflow:hidden;border-radius:14px;box-shadow:0 8px 20px rgba(110,27,60,.12)}
+.hero-home .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:50% 50%;border:0;border-radius:0}
+.hero-home .ecg,.hero-home .actions{grid-column:1 / -1}
 @media(min-width:860px){
- .hero-home{padding:34px 30px 34px 300px}
- .hero-home .hero-photo{width:260px}
- .hero-home .hero-photo img{object-position:50% 14%}
- .hero-home .hero-badge{width:130px;height:130px;margin:0 0 16px}
+ .hero-home{grid-template-columns:1fr 260px;column-gap:40px;align-items:center;padding:34px 30px}
+ .hero-home .hero-badge{grid-column:1;grid-row:1;width:130px;height:130px;margin:0 0 16px}
  .hero-home .hero-badge img{width:108px;height:108px}
+ .hero-home .hero-copy{grid-column:1;grid-row:2}
+ .hero-home .hero-photo{grid-column:2;grid-row:1 / span 4;align-self:center;height:400px}
+ .hero-home .hero-photo img{object-position:50% 0%}
+ .hero-home .ecg{grid-column:1;grid-row:3}
+ .hero-home .actions{grid-column:1;grid-row:4}
 }
 </style>
 </head>
@@ -409,7 +416,7 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="img/dr-salah-hero-tall.jpg" alt="د. صلاح عبد السلام — مؤسس معامل النور، في Africa Health ExCon" width="600" height="1520" decoding="async">
+      <img src="img/dr-salah-hero-stand.jpg" alt="د. صلاح عبد السلام — مؤسس معامل النور، في Africa Health ExCon" width="665" height="1270" decoding="async">
     </figure>
     <svg class="ecg" viewBox="0 0 320 40" aria-hidden="true"><path pathLength="100" d="M2 22h58l7-13 8 26 8-13h44l6-9 6 18 6-9h62l7-13 8 26 8-13h56"/></svg>
     <div class="actions">
