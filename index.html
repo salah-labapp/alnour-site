@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#7b2cbf">
 <title>معامل النور الطبية | تحاليل بدقة وراحة</title>
 <meta name="description" content="معامل النور للتحاليل الطبية وأمراض الدم — ستة فروع في الدقهلية، أسعار التحاليل وحجز المواعيد.">
@@ -305,39 +304,6 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
 .offer-bar{background:linear-gradient(90deg,#9d2b57,#b93a6f);color:#fff;text-align:center;font-weight:700;padding:9px 14px;font-size:.95rem;line-height:1.7}
 .offer-bar .offer-sub{display:block;font-weight:400;font-size:.78rem;opacity:.92}
 .offer-bar a{color:#fff;text-decoration:underline;margin-inline-start:6px}
-
-  /* --- بطاقة د. صلاح عبد السلام في الرئيسية --- */
-  .doc-card{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
-  .doc-photo{flex:0 0 auto;width:170px;height:213px;object-fit:cover;object-position:50% 30%;border-radius:12px;border:1px solid var(--line);background:var(--brand-l)}
-  .doc-txt{flex:1 1 180px;min-width:0}
-  .doc-txt p{margin:0 0 12px;font-size:.95rem;color:var(--muted);line-height:1.85;max-width:62ch}
-  @media(max-width:520px){
-    .doc-card{gap:12px;padding:14px;align-items:flex-start}
-    .doc-photo{width:112px;height:140px}
-    .doc-txt p{font-size:.9rem;margin:0 0 10px}
-  }
-
-/* ---------- صورة د. صلاح في الهيرو ---------- */
-.hero-home{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:start}
-.hero-home .hero-badge{grid-column:1;grid-row:1;justify-self:start}
-.hero-home .hero-copy{grid-column:1;grid-row:2;min-width:0}
-.hero-home .hero-photo{grid-column:2;grid-row:1 / span 2;margin:0;align-self:start}
-.hero-home .hero-photo img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
- background:var(--brand-l);box-shadow:0 8px 20px rgba(110,27,60,.10)}
-.hero-home .ecg,.hero-home .actions{grid-column:1 / -1}
-@media(min-width:520px){
- .hero-home{grid-template-columns:minmax(0,1fr) 134px;column-gap:16px}
-}
-@media(min-width:860px){
- .hero-home{grid-template-columns:1fr 200px 210px;column-gap:26px;align-items:center;padding:34px 30px}
- .hero-home .hero-badge{grid-column:3;grid-row:1 / span 3;width:170px;height:170px;justify-self:center;margin:0;
-  box-shadow:0 10px 30px rgba(110,27,60,.08)}
- .hero-home .hero-badge img{width:142px;height:142px}
- .hero-home .hero-copy{grid-column:1;grid-row:1}
- .hero-home .hero-photo{grid-column:2;grid-row:1 / span 3;justify-self:center;width:176px;margin:0}
- .hero-home .ecg{grid-column:1;grid-row:2}
- .hero-home .actions{grid-column:1;grid-row:3}
-}
 </style>
 </head>
 <body>
@@ -405,21 +371,16 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
 
 <!-- ============ الرئيسية ============ -->
 <section class="page" id="p-home">
-  <div class="hero hero-home">
+  <div class="hero">
     <span class="hero-glow" aria-hidden="true"></span>
     <span class="hero-badge"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAwFBMVEXkn5TXaWKardVaaqAqWZyhJCfN1eSyXVXXJSm1xt7bVDGQl7HciXBtk8dwiq1LVnYYKVGnSzgFPYYgR3j2z7vRPEC8hnDlfYJufsKvOkH/vcH7/f0AAADb2uPp6O0DTaIbNGcISJQiOGgDKWESKljZ193qHCNsibLU5fEkNFoGUaQrWJP51s3qIiewuNAcMVw2RWng3eZKV3f95tnSJipteJWMl7Lxt6662Pv2xrTnGhxLV5FXZIzQV1H4yMfPZkyMAkV7AAAAQHRSTlP/////////////////////////////////////AP//////////////////////////////////////////////b/PiPQAAFRtJREFUeNrtnQl7qkizgFkUNWiSs8zMd69CBDGKUUQUDXH7///qVnU3KPsi5Mz3PLfnzIk5iVhv19JV3U3Djf7LG/f/AMlNjbf/EgA1r/2LAdTi7d8HoJZv/yIAVVWgTWnDl5vN5rsYHgdQaJsqCa0Axx8GUIq0TZMMXOPis9YUAvct0lMTa4SB+x7xiyjiOwGqik9cvV4E7jvFz1fEtwAoyr+JgPsj4mcxNAtQn/jTaT0I3B+SP1MLTQHULT0qYfMoAvcHuz9LCw0AFM54Nn7/TrMHhE2mK9QNkKB/kjurNJVWJEnq0QavWL/OcyDuaKojcOXk39zEJx+qSJYgyzPXFU9Hh7bj6eS6s9l+L1jKnOARCigRytpRjQA3O2F5PwpmCcLedWzz1aBtTZvhN90RZaCQ8JeBYTrdbFIVMt1UJeDKmc+U6lvp7d2TY+sgpqmzNmZNDxr+1HROrmwpvmekE0wregJXQv4p7XvJ2ou2aRjju3aTWg/+hfzjGDWin2YCVYQyTZN/WtERuFLuO1cV2T1hz4+ppPo4vVEcioT2tO/N1TQVTIlyqhBwJeRXFUs+kb5HoVhfB72uh9sdBwEFc3JcQZqnmtA0xYweBECTZ70236P066DbfUHDrku92VwzRKKD8YT8pmHajiup6aPENHFgfggArZZ80lySHX29Ht9snACsTdO0bXBUCJt7WYC4BG0GDg4evl4zGxrfFAK/7VqoS7jq5haVs+PpAwB4QVCsovZc+9VkfYryAMnENF9NByLMHKL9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" alt="شعار معامل النور" width="68" height="68"></span>
-    <div class="hero-copy">
-      <h1>أهلاً بيك في <span class="brand-name">معمل النور</span></h1>
-      <p class="hero-sub">تحاليل طبية وأمراض دم، وستة فروع في الدقهلية.</p>
-      <div class="rotator">
-        <span>تحاليل بدقة وراحة</span>
-        <span>ستة فروع قريبة منك</span>
-        <span>أسعارك على موبايلك</span>
-      </div>
+    <h1>أهلاً بيك في <span class="brand-name">معمل النور</span></h1>
+    <p class="hero-sub">تحاليل طبية وأمراض دم، وستة فروع في الدقهلية.</p>
+    <div class="rotator">
+      <span>تحاليل بدقة وراحة</span>
+      <span>ستة فروع قريبة منك</span>
+      <span>أسعارك على موبايلك</span>
     </div>
-    <figure class="hero-photo">
-      <img src="img/dr-salah-excon.jpg" alt="د. صلاح عبد السلام — مؤسس معامل النور، في Africa Health ExCon" width="560" height="778" decoding="async">
-    </figure>
     <svg class="ecg" viewBox="0 0 320 40" aria-hidden="true"><path pathLength="100" d="M2 22h58l7-13 8 26 8-13h44l6-9 6 18 6-9h62l7-13 8 26 8-13h56"/></svg>
     <div class="actions">
       <a class="btn btn-primary" href="https://wa.me/201559044096?text=السلام%20عليكم،%20عايز%20أحجز%20موعد%20في%20معامل%20النور">
@@ -462,18 +423,6 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   </div>
 
   <div class="section">
-    <h2>عن المعمل</h2>
-    <p class="sub">د. صلاح عبد السلام — معامل النور للتحاليل الطبية وأمراض الدم</p>
-    <div class="doc-card">
-      <img class="doc-photo" src="img/dr-salah.jpg" alt="د. صلاح عبد السلام — معامل النور للتحاليل الطبية وأمراض الدم" width="170" height="213" loading="lazy" decoding="async">
-      <div class="doc-txt">
-        <p>صاحب معامل النور ومؤسسها، وبيتابع الشغل في الفروع الستة في محافظة الدقهلية. أسعار التحاليل كلها على موبايلك.</p>
-        <a class="btn btn-ghost btn-sm" href="#/about">اعرف أكتر عن المعمل</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
     <h2>إيه اللي بنعمله</h2>
     <p class="sub">تحاليل طبية وأمراض دم، في فرع قريب منك.</p>
     <div class="card">
@@ -498,16 +447,6 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   <div class="section">
     <h2>فيديوهات المعمل</h2>
     <p class="sub">حلقات قصيرة عن التحاليل، تتفرج عليها من هنا.</p>
-    <div class="vids vids-1" style="grid-template-columns:1fr;margin-bottom:16px">
-      <button class="vid vid-p" type="button" data-src="sugar-hba1c.mp4" data-poster="sugar-hba1c.jpg" aria-label="السكر التراكمي مش العشوائي">
-        <span class="vid-thumb vid-thumb-p">
-          <img src="sugar-hba1c.jpg" alt="غلاف فيديو السكر التراكمي مش العشوائي" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        </span>
-        <span class="vid-title">السكر التراكمي مش العشوائي</span>
-        <span class="vid-note">السكر التراكمي مش العشوائي — والفرق بينهم هو اللي بيحدد إذا كان سكرك متظبط ولا لأ.</span>
-      </button>
-    </div>
     <div class="vid-row" id="v-home"></div>
     <p style="text-align:center;margin:14px 0 0"><a class="btn btn-ghost btn-sm" href="#/videos">كل الفيديوهات</a></p>
   </div>
@@ -770,21 +709,6 @@ h1,h2,h3{font-weight:800}               /* العناوين أتخن درجة */
   <div class="hero">
     <h1>فيديوهات المعمل</h1>
     <p>حلقات وباقات من قناة معامل النور على يوتيوب. دوس على أي فيديو يتشغل هنا على طول.</p>
-  </div>
-
-  <div class="section">
-    <h2>نصايح سريعة</h2>
-    <p class="sub">حلقات قصيرة عن التحاليل، تتفرج عليها من غير ما تسيب الموقع.</p>
-    <div class="vids vids-1" style="grid-template-columns:1fr">
-      <button class="vid vid-p" type="button" data-src="sugar-hba1c.mp4" data-poster="sugar-hba1c.jpg" aria-label="السكر التراكمي مش العشوائي">
-        <span class="vid-thumb vid-thumb-p">
-          <img src="sugar-hba1c.jpg" alt="غلاف فيديو السكر التراكمي مش العشوائي" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        </span>
-        <span class="vid-title">السكر التراكمي مش العشوائي</span>
-        <span class="vid-note">السكر التراكمي مش العشوائي — والفرق بينهم هو اللي بيحدد إذا كان سكرك متظبط ولا لأ.</span>
-      </button>
-    </div>
   </div>
 
   <div class="section">
